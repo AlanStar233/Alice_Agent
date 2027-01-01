@@ -42,7 +42,9 @@ def main() -> int:
     if not args.skip_frontend:
         run_npm(["run", "build"], cwd=root / "dashboard")
     if not dist_ui.is_dir():
-        raise SystemExit("dashboard/dist 不存在，请先构建前端或移除 --skip-frontend")
+        raise SystemExit(
+            "dashboard/dist not found; build the frontend first or remove --skip-frontend"
+        )
 
     backend_dir = desktop / "backend"
     if not args.skip_backend:
@@ -50,7 +52,7 @@ def main() -> int:
             import PyInstaller.__main__ as pyinstaller
         except ImportError:
             raise SystemExit(
-                "未安装 PyInstaller。请运行：uv run --with pyinstaller python scripts/build_electron.py"
+                "PyInstaller is not installed. Run: uv run --with pyinstaller python scripts/build_electron.py"
             ) from None
         backend_dist = root / "build" / "electron-backend-dist"
         backend_work = root / "build" / "electron-backend-work"
@@ -72,7 +74,7 @@ def main() -> int:
         )
         built = backend_dist / exe_name
         if not built.is_file():
-            raise SystemExit(f"后端二进制未生成：{built}")
+            raise SystemExit(f"Backend binary was not generated: {built}")
         backend_dir.mkdir(parents=True, exist_ok=True)
         for item in backend_dir.iterdir():
             if item.is_dir():
@@ -86,9 +88,9 @@ def main() -> int:
     if not (desktop / "node_modules").is_dir() and not args.skip_install:
         run_npm(["install"], cwd=desktop)
     if args.skip_install and not (desktop / "node_modules").is_dir():
-        raise SystemExit("desktop/node_modules 不存在，请先执行 npm install 或移除 --skip-install")
+        raise SystemExit("desktop/node_modules not found; run npm install or remove --skip-install")
     run_npm(["run", "dist"], cwd=desktop)
-    print(f"Electron 桌面应用已生成：{desktop / 'release'}")
+    print(f"Electron desktop app generated: {desktop / 'release'}")
     return 0
 
 
