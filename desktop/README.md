@@ -30,9 +30,24 @@ uv run --with pyinstaller python scripts/build_electron.py
 
 产物：
 
-- macOS：`.dmg` + `.zip`
-- Windows：NSIS 安装包 + 便携版 `.exe`
-- Linux：`.AppImage`
+- macOS：`Alice Agent-<version>-<arch>.dmg` + `.zip`
+- Windows：`Alice Agent-Setup-<version>-<arch>.exe`（NSIS 安装包）与 `Alice Agent-Portable-<version>-<arch>.exe`（便携版）
+
+## GitHub Actions 自动发布
+
+仓库工作流 `.github/workflows/build-desktop.yml`（**Build and Release Desktop**）会：
+
+- 在 `macos-latest` 与 `windows-latest` 上构建桌面安装包
+- 任一次构建产物都会上传为 Actions Artifact
+- 推送 `v*` 标签时自动创建 GitHub Release 并上传 macOS/Windows 产物
+- 也可以在 Actions 页面手动运行：填写 `tag`（如 `v0.1.0`）即可发布 Release；`tag` 留空则只构建并上传 Artifact；可勾选 `prerelease`
+
+发布新版本示例：
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
 
 ## 开发模式
 
@@ -66,7 +81,7 @@ Electron 使用 `app.getPath('userData')` 保存数据，默认包含：
 
 ## 签名与公证
 
-CI 工作流 `.github/workflows/build-desktop.yml` 默认产出未签名安装包。正式分发前请配置：
+GitHub Actions 工作流默认产出未签名安装包。正式分发前请配置：
 
 - macOS：`CSC_LINK`、`CSC_KEY_PASSWORD`，以及公证凭据
   `APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID`，并移除工作流中的

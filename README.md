@@ -136,7 +136,7 @@ npm install
 npm start
 ```
 
-支持 `--profile=<名称>` 启动多实例隔离数据目录。更多说明见 [desktop/README.md](./desktop/README.md)。
+支持 `--profile=<名称>` 启动多实例隔离数据目录。推送 `v*` 标签或手动运行 GitHub Actions 中的 **Build and Release Desktop** 工作流，会自动构建 macOS（`.dmg` / `.zip`）与 Windows（NSIS 安装包 / 便携版 `.exe`）产物；标签触发时会自动创建 GitHub Release。更多说明见 [desktop/README.md](./desktop/README.md)。
 
 ## 配置说明
 

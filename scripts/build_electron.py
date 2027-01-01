@@ -19,6 +19,16 @@ def run(cmd: list[str], *, cwd: Path) -> None:
     subprocess.run(cmd, cwd=cwd, check=True)
 
 
+def run_npm(args: list[str], *, cwd: Path) -> None:
+    """Run npm with a Windows-safe command wrapper (npm is a .cmd there)."""
+    npm = shutil.which("npm") or "npm"
+    if os.name == "nt" and npm.lower().endswith((".cmd", ".bat")):
+        comspec = os.environ.get("COMSPEC", "cmd.exe")
+        run([comspec, "/d", "/s", "/c", npm, *args], cwd=cwd)
+        return
+    run([npm, *args], cwd=cwd)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build Alice Agent Electron desktop app")
     parser.add_argument("--skip-frontend", action="store_true")
@@ -30,7 +40,7 @@ def main() -> int:
     desktop = root / "desktop"
     dist_ui = root / "dashboard" / "dist"
     if not args.skip_frontend:
-        run(["npm", "run", "build"], cwd=root / "dashboard")
+        run_npm(["run", "build"], cwd=root / "dashboard")
     if not dist_ui.is_dir():
         raise SystemExit("dashboard/dist 不存在，请先构建前端或移除 --skip-frontend")
 
@@ -74,10 +84,10 @@ def main() -> int:
             os.chmod(backend_dir / exe_name, 0o755)
 
     if not (desktop / "node_modules").is_dir() and not args.skip_install:
-        run(["npm", "install"], cwd=desktop)
+        run_npm(["install"], cwd=desktop)
     if args.skip_install and not (desktop / "node_modules").is_dir():
         raise SystemExit("desktop/node_modules 不存在，请先执行 npm install 或移除 --skip-install")
-    run(["npm", "run", "dist"], cwd=desktop)
+    run_npm(["run", "dist"], cwd=desktop)
     print(f"Electron 桌面应用已生成：{desktop / 'release'}")
     return 0
 

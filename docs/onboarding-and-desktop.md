@@ -74,7 +74,7 @@ uv sync
 uv run --with pyinstaller python scripts/build_electron.py
 ```
 
-输出路径：`desktop/release/`。仓库的 GitHub Actions 工作流会在 macOS / Windows / Linux 上构建未签名安装包；正式分发所需的签名、公证与更新配置见 [desktop/README.md](../desktop/README.md)。
+输出路径：`desktop/release/`。仓库的 GitHub Actions 工作流 **Build and Release Desktop** 会在 macOS 与 Windows 上构建未签名安装包，并在推送 `v*` 标签时自动发布 GitHub Release（也可在 Actions 页面手动运行并填写发布标签）。正式分发所需的签名、公证与更新配置见 [desktop/README.md](../desktop/README.md)。
 
 开发模式调试 Electron 壳（使用仓库虚拟环境中的后端）：
 

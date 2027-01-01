@@ -247,7 +247,7 @@ SQLite 数据库位于 `data/alice.db`，当前 Schema 版本 **v6**。启动时
 - 桌面端：
   - Electron 壳（`desktop/`）作为主分发方案，打包 Python 后端 sidecar 与前端构建产物；`scripts/build_electron.py` 驱动 PyInstaller + electron-builder。
   - 支持多实例 `--profile=<name>`、托盘/单实例、自动端口、日志定位与 GitHub Release 更新检查（`ALICE_AGENT_UPDATE_REPO`）。
-  - CI 工作流 `.github/workflows/build-desktop.yml` 在 macOS / Windows / Linux 构建安装包，默认未签名，签名与公证配置见 `desktop/README.md`。
+  - CI 工作流 `.github/workflows/build-desktop.yml` 在 macOS / Windows 构建安装包，并在推送 `v*` 标签或手动触发时自动创建 GitHub Release；默认未签名，签名与公证配置见 `desktop/README.md`。
   - Python 桌面启动器 `alice-agent desktop` 用于开发或轻量本地使用，支持控制窗口、自动打开浏览器与复用已运行实例。
 
 ## 13. 测试与质量保障
