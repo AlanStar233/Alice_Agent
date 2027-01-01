@@ -1,0 +1,56 @@
+[project]
+name = "alice-agent"
+version = "0.1.0"
+description = "Alice_Agent: modular, low-latency agent bot for WeCom AI Bot and other IM adapters"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "LicenseRef-MITNC-1.1"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "aiohttp>=3.9.0",
+    "cryptography>=42.0.0",
+    "wecom-aibot-python-sdk>=1.0.2",
+    "python-socks[asyncio]>=2.5.0",
+    "mcp>=1.8.0,<2",
+    "pypdf>=7.4.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+alice-agent = "alice_agent.cli:main"
+
+[project.gui-scripts]
+alice-agent-desktop = "alice_agent.desktop:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alice_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "build", "dist", "data", "desktop", "dashboard"]
+
+[tool.ruff.lint]
+select = ["F", "W", "E", "ASYNC", "C4", "Q", "I", "UP"]
+ignore = ["E501", "ASYNC109", "ASYNC230", "ASYNC240"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,86 @@
+# Alice_Agent 默认配置示例
+# 运行 `alice-agent init` 会在 data/config/config.yaml 生成完整默认配置。
+# 本文件仅展示常用基础项；其他配置项（记忆、群聊、内容安全、子代理等）由 schema 默认值管理。
+# 密钥字段可使用 ${ENV_VAR} 引用环境变量。
+
+server:
+  host: 0.0.0.0
+  port: 6185
+  admin_username: admin
+  # password_hash 由 `alice-agent init` 或首次 Web 登录引导生成
+  password_hash: ""
+  secret_key: ""
+  log_level: INFO
+
+streaming:
+  # 生成器与发送解耦，发送端按该窗口合并最新累计文本
+  merge_interval_ms: 300
+  initial_respond_text: ""
+  finish_retry_attempts: 3
+  ack_timeout_seconds: 8
+
+providers:
+  # 首次启动可通过 Web 初始化向导配置模型；
+  # 也可以在配置文件中手动添加 OpenAI-compatible 供应商与模型。
+  sources: []
+  models: []
+  # 配置示例：
+  # sources:
+  #   - id: my-llm
+  #     type: openai_compatible
+  #     api_base: https://api.openai.com/v1
+  #     api_key: ${OPENAI_API_KEY}
+  #     headers: {}
+  #     stream_options: false
+  #     timeout: 120
+  #     enable: true
+  # models:
+  #   - id: my-llm/gpt-4o-mini
+  #     provider_source_id: my-llm
+  #     model: gpt-4o-mini
+  #     model_type: chat
+  #     enable: true
+  #     max_context_tokens: 128000
+  #     reasoning: false
+  #     timeout: 0
+  #     custom_extra_body: {}
+  default_model: ""
+  fallback_models: []
+  request_max_retries: 1
+
+agent:
+  name: "Alice"
+  system_prompt: |
+    你是 Alice，一个可靠、简洁的企业智能助手。
+    请基于可用工具与项目上下文回答，不确定时明确说明。
+  agents_md_enabled: true
+  agents_md_files:
+    - AGENTS.md
+    - AGENTS.override.md
+    - .alice/AGENTS.md
+  reasoning_visible: false
+  show_tool_progress: true
+  max_steps: 8
+  tool_call_timeout: 120
+  compaction:
+    enabled: true
+    reserve_tokens: 16384
+    keep_recent_tokens: 20000
+    trigger_ratio: 0.85
+
+skills:
+  enabled: true
+  directories:
+    - .alice/skills
+    - skills
+    - ~/.alice/skills
+
+tools:
+  # 空列表表示启用全部已注册的安全工具；MVP 不包含本地命令执行
+  allow: []
+  deny: []
+
+mcp:
+  servers: []
+
+bots: []

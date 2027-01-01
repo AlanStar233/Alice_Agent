@@ -1,0 +1,15 @@
+services:
+  alice-agent:
+    build: .
+    container_name: alice-agent
+    restart: unless-stopped
+    ports:
+      - "6185:6185"
+    environment:
+      ALICE_AGENT_DATA_DIR: /data
+      ALICE_AGENT_STATIC_DIR: /app/dashboard/dist
+      ALICE_AGENT_ROOT: /workspace
+      TZ: Asia/Shanghai
+    volumes:
+      - ./alice-data:/data
+      - ./workspace:/workspace

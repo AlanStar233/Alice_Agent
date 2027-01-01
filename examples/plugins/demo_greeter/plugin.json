@@ -1,0 +1,39 @@
+{
+  "id": "demo_greeter",
+  "name": "示例问候插件",
+  "version": "1.0.0",
+  "description": "插件联调示例：提供问候工具、指令、Prompt 模板与工具 hook",
+  "entry": "plugin.py",
+  "enabled": true,
+  "defaults": {
+    "greeting": "你好，来自示例插件",
+    "signature": "[demo_greeter]",
+    "banner": "v1"
+  },
+  "config_schema": [
+    {
+      "key": "greeting",
+      "type": "string",
+      "label": "默认问候语",
+      "default": "你好，来自示例插件"
+    },
+    {
+      "key": "signature",
+      "type": "string",
+      "label": "返回签名",
+      "default": "[demo_greeter]"
+    },
+    {
+      "key": "banner",
+      "type": "string",
+      "label": "健康检查标签",
+      "default": "v1"
+    },
+    {
+      "key": "api_token",
+      "type": "secret",
+      "label": "示例密钥（不回显明文）",
+      "default": ""
+    }
+  ]
+}

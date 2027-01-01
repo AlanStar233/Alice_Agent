@@ -1,0 +1,40 @@
+name: Bug report
+description: 报告一个可复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请确认没有包含密钥、真实企业微信凭证、用户数据或内部系统信息。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 发生了什么？期望的结果是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      placeholder: 例如 v0.1.0 或 commit sha
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 运行方式
+      options:
+        - Web 管理台（alice-agent run）
+        - Electron 桌面端
+        - Docker
+        - 其他
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / Trace
+      description: 请先脱敏，不要粘贴密钥和用户隐私数据。
